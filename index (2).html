@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayHome Massage · Mobile Massage Gold Coast</title>
+  <meta name="description" content="Professional mobile massage therapy delivered to your home, hotel or Airbnb on the Gold Coast. Book via WhatsApp. Available 7 days a week.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #FAF7F2;
+      --linen: #F0EBE1;
+      --sand: #E2D9CC;
+      --stone: #C4B5A5;
+      --mocha: #8B7355;
+      --dark: #2C2319;
+      --dark2: #3D3025;
+      --accent-green: #6B8C6B;
+      --white: #FDFAF6;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-weight: 300; background: var(--cream); color: var(--dark); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+
+    .eyebrow { font-family: var(--sans); font-size: 0.72rem; font-weight: 400; text-transform: uppercase; letter-spacing: 0.12em; color: var(--mocha); display: block; margin-bottom: 1rem; }
+    .section-title { font-family: var(--serif); font-weight: 300; font-size: clamp(2rem, 4vw, 4rem); line-height: 1.1; color: var(--dark); }
+    .section-title em { font-style: italic; }
+    .fade-up { opacity: 0; transform: translateY(32px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 2.5rem; gap: 1rem;
+      transition: background 0.35s, box-shadow 0.35s;
+      border-bottom: 1px solid transparent;
+    }
+    nav.scrolled { background: var(--cream); border-bottom-color: var(--sand); box-shadow: 0 2px 16px rgba(44,35,25,0.06); }
+    .nav-logo img { height: 40px; display: block; }
+
+    /* Desktop links — visible by default, hidden on mobile */
+    .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
+    .nav-links a { font-family: var(--sans); font-size: 0.78rem; font-weight: 400; color: var(--dark); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--mocha); }
+
+    .nav-right { display: flex; align-items: center; gap: 1rem; flex-shrink: 0; }
+    .nav-cta { font-family: var(--sans); font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); background: var(--dark); padding: 0.65rem 1.4rem; border-radius: 2px; text-decoration: none; white-space: nowrap; transition: background 0.2s; border: none; cursor: pointer; }
+    .nav-cta:hover { background: var(--dark2); }
+
+    /* Hamburger — hidden on desktop, shown on mobile */
+    .nav-hamburger { display: none; flex-direction: column; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; width: 36px; height: 36px; padding: 4px; }
+    .nav-hamburger span { display: block; width: 22px; height: 1.5px; background: var(--dark); border-radius: 1px; transition: transform 0.3s, opacity 0.3s; transform-origin: center; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* Mobile dropdown */
+    .nav-mobile-menu { display: none; position: fixed; top: 64px; left: 0; right: 0; z-index: 999; background: var(--cream); border-bottom: 1px solid var(--sand); padding: 1rem 1.5rem; flex-direction: column; }
+    .nav-mobile-menu.open { display: flex; }
+    .nav-mobile-menu a { font-family: var(--sans); font-size: 0.85rem; color: var(--dark); text-decoration: none; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.85rem 0; border-bottom: 1px solid var(--linen); }
+    .nav-mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; display: grid; grid-template-columns: 60fr 40fr; padding-top: 80px; }
+    .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 5vw; }
+    .hero-headline { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 6vw, 6rem); line-height: 1.05; margin-bottom: 1.5rem; animation: fadeUp 0.7s 0.2s both; }
+    .hero-headline em { font-style: italic; }
+    .hero-eyebrow { animation: fadeUp 0.7s 0.1s both; }
+    .hero-sub { font-family: var(--sans); font-weight: 300; font-size: 1.05rem; line-height: 1.65; color: var(--dark2); max-width: 480px; margin-bottom: 2.5rem; animation: fadeUp 0.7s 0.35s both; }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; animation: fadeUp 0.7s 0.5s both; }
+    .trust-strip { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-family: var(--sans); font-size: 0.8rem; color: var(--mocha); animation: fadeUp 0.7s 0.65s both; }
+    .trust-strip .dot { width: 3px; height: 3px; background: var(--stone); border-radius: 50%; }
+    .hero-right { position: relative; overflow: hidden; animation: fadeIn 1s 0.3s both; }
+    .hero-photo-frame { width: 100%; height: 100%; min-height: 70vh; }
+    .hero-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    .btn-primary { font-family: var(--sans); font-size: 0.85rem; font-weight: 500; color: var(--white); background: var(--dark); padding: 0.9rem 2rem; border-radius: 2px; text-decoration: none; border: none; cursor: pointer; transition: background 0.2s, transform 0.2s; }
+    .btn-primary:hover { background: var(--dark2); transform: translateY(-2px); }
+    .btn-outline { font-family: var(--sans); font-size: 0.85rem; color: var(--dark); background: transparent; border: 1.5px solid var(--dark); padding: 0.9rem 2rem; border-radius: 2px; text-decoration: none; cursor: pointer; transition: background 0.2s, color 0.2s, transform 0.2s; }
+    .btn-outline:hover { background: var(--dark); color: var(--white); transform: translateY(-2px); }
+
+    /* ── HOW IT WORKS ── */
+    #how-it-works { padding: 7rem 5vw; background: var(--linen); }
+    .hiw-header { text-align: center; margin-bottom: 4.5rem; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; max-width: 1100px; margin: 0 auto; }
+    .step { text-align: center; padding: 0 1rem; }
+    .step-number { font-family: var(--serif); font-size: 4rem; font-weight: 300; color: var(--sand); display: block; margin-bottom: 1rem; }
+    .step-title { font-family: var(--serif); font-size: 1.4rem; color: var(--dark); margin-bottom: 0.75rem; }
+    .step-desc { font-family: var(--sans); font-size: 0.9rem; line-height: 1.7; color: var(--mocha); }
+
+    /* ── SERVICES ── */
+    #services { padding: 7rem 5vw; background: var(--cream); }
+    .services-header { text-align: center; margin-bottom: 4rem; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; max-width: 1100px; margin: 0 auto; }
+    .service-card { background: var(--white); border: 1px solid var(--sand); border-radius: 4px; padding: 2.5rem 2rem; display: flex; flex-direction: column; position: relative; transition: transform 0.25s, box-shadow 0.25s; }
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(44,35,25,0.1); }
+    .service-card.best-value { border-color: var(--mocha); border-width: 1.5px; }
+    .best-value-badge { position: absolute; top: -1px; right: 1.5rem; font-family: var(--sans); font-size: 0.65rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.1em; color: var(--white); background: var(--mocha); padding: 0.35rem 0.85rem; border-radius: 0 0 4px 4px; }
+    .service-name { font-family: var(--serif); font-size: 1.65rem; font-weight: 300; color: var(--dark); margin-bottom: 0.75rem; }
+    .service-desc { font-family: var(--sans); font-size: 0.875rem; line-height: 1.65; color: var(--mocha); flex: 1; margin-bottom: 1.75rem; }
+    .service-meta { display: flex; align-items: center; justify-content: space-between; padding-top: 1.25rem; border-top: 1px solid var(--linen); margin-bottom: 1.5rem; }
+    .service-duration { font-family: var(--sans); font-size: 0.78rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.08em; }
+    .service-price { font-family: var(--serif); font-size: 1.6rem; color: var(--dark); }
+    .service-price-note { font-family: var(--sans); font-size: 0.75rem; color: var(--stone); margin-bottom: 1.5rem; margin-top: -1rem; }
+    .btn-service { font-family: var(--sans); font-size: 0.78rem; font-weight: 500; color: var(--dark); background: transparent; border: 1.5px solid var(--dark); padding: 0.75rem; border-radius: 2px; text-decoration: none; text-align: center; text-transform: uppercase; letter-spacing: 0.06em; display: block; transition: background 0.2s, color 0.2s; }
+    .btn-service:hover { background: var(--dark); color: var(--white); }
+
+    /* ── GALLERY ── */
+    #gallery { padding: 6rem 5vw; background: var(--linen); }
+    .gallery-header { text-align: center; margin-bottom: 3rem; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 1200px; margin: 0 auto; }
+    .gallery-grid img { width: 100%; height: 320px; object-fit: cover; border-radius: 3px; display: block; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 7rem 5vw; background: var(--dark); }
+    .testimonials-header { text-align: center; margin-bottom: 4rem; }
+    .testimonials-header .eyebrow { color: var(--stone); }
+    .testimonials-header .section-title { color: var(--cream); }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; max-width: 1100px; margin: 0 auto; }
+    .testimonial-card { background: var(--dark2); border: 1px solid rgba(196,181,165,0.15); border-radius: 4px; padding: 2.25rem 2rem; }
+    .testimonial-stars { color: #D4A853; margin-bottom: 1.25rem; }
+    .testimonial-text { font-family: var(--serif); font-style: italic; font-size: 1.05rem; line-height: 1.7; color: var(--linen); margin-bottom: 1.5rem; }
+    .testimonial-author { font-family: var(--sans); font-size: 0.78rem; color: var(--stone); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    /* ── AREAS ── */
+    #areas { padding: 7rem 5vw; background: var(--cream); }
+    .areas-header { text-align: center; margin-bottom: 3rem; }
+    .areas-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.65rem; max-width: 860px; margin: 0 auto 1.75rem; }
+    .area-pill { font-family: var(--sans); font-size: 0.82rem; color: var(--dark2); background: var(--linen); border: 1px solid var(--sand); padding: 0.5rem 1.1rem; border-radius: 100px; }
+    .areas-note { font-family: var(--sans); font-size: 0.85rem; color: var(--stone); text-align: center; }
+    .areas-note a { color: var(--mocha); text-decoration: underline; }
+
+    /* ── FAQ ── */
+    #faq { padding: 7rem 5vw; background: var(--linen); }
+    .faq-header { text-align: center; margin-bottom: 4rem; }
+    .faq-list { max-width: 760px; margin: 0 auto; }
+    .faq-item { border-bottom: 1px solid var(--sand); }
+    .faq-item:first-child { border-top: 1px solid var(--sand); }
+    .faq-question { width: 100%; background: none; border: none; padding: 1.5rem 0; display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 1rem; text-align: left; }
+    .faq-question span:first-child { font-family: var(--serif); font-size: 1.1rem; color: var(--dark); }
+    .faq-icon { width: 20px; height: 20px; position: relative; flex-shrink: 0; }
+    .faq-icon::before, .faq-icon::after { content: ''; position: absolute; background: var(--mocha); border-radius: 1px; transition: transform 0.3s, opacity 0.3s; }
+    .faq-icon::before { width: 14px; height: 1.5px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .faq-icon::after { width: 1.5px; height: 14px; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .faq-item.open .faq-icon::after { opacity: 0; }
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .faq-answer-inner { padding: 0 0 1.5rem; font-family: var(--sans); font-size: 0.9rem; line-height: 1.75; color: var(--mocha); }
+
+    /* ── CTA ── */
+    #cta { padding: 8rem 5vw; background: var(--dark); text-align: center; }
+    .cta-title { font-family: var(--serif); font-weight: 300; font-size: clamp(2.5rem, 5vw, 5rem); color: var(--cream); margin-bottom: 0.75rem; }
+    .cta-sub { font-family: var(--sans); font-size: 1rem; color: var(--stone); margin-bottom: 2.75rem; }
+    .btn-whatsapp { display: inline-flex; align-items: center; gap: 0.65rem; font-family: var(--sans); font-size: 0.9rem; font-weight: 500; color: var(--dark); background: #25D366; padding: 1rem 2.5rem; border-radius: 2px; text-decoration: none; transition: background 0.2s, transform 0.2s; }
+    .btn-whatsapp:hover { background: #1ebe5a; transform: translateY(-2px); }
+    .btn-whatsapp svg { width: 20px; height: 20px; }
+    .cta-note { margin-top: 1.5rem; font-family: var(--sans); font-size: 0.78rem; color: var(--stone); }
+    .cta-note .dot { margin: 0 0.4rem; opacity: 0.5; }
+
+    /* ── FOOTER ── */
+    footer { background: var(--dark2); padding: 2.5rem 5vw; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem; }
+    .footer-logo img { height: 32px; }
+    .footer-nav { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .footer-nav a { font-family: var(--sans); font-size: 0.78rem; color: var(--stone); text-decoration: none; text-transform: uppercase; letter-spacing: 0.06em; transition: color 0.2s; }
+    .footer-nav a:hover { color: var(--cream); }
+    .footer-copy { font-family: var(--sans); font-size: 0.75rem; color: var(--stone); opacity: 0.65; }
+
+    /* ── WHATSAPP FLOAT ── */
+    .whatsapp-float { position: fixed; bottom: 2rem; right: 2rem; z-index: 9999; width: 60px; height: 60px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(37,211,102,0.4); text-decoration: none; animation: pulse 3s ease-in-out infinite; }
+    .whatsapp-float svg { width: 32px; height: 32px; }
+    @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .services-grid { grid-template-columns: repeat(2, 1fr); }
+      .service-card:last-child { grid-column: 1 / -1; max-width: 480px; margin: 0 auto; width: 100%; }
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none !important; }
+      .nav-hamburger { display: flex !important; }
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 3rem 1.5rem 2.5rem; order: 2; }
+      .hero-right { order: 1; }
+      .hero-photo-frame { min-height: 60vw; }
+      .steps-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card:last-child { grid-column: auto; max-width: none; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-grid img { height: 260px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-headline { font-size: clamp(2.4rem, 10vw, 3.5rem); }
+      .hero-buttons { flex-direction: column; }
+      .btn-primary, .btn-outline { width: 100%; text-align: center; }
+      #how-it-works, #services, #gallery, #testimonials, #areas, #faq, #cta { padding-left: 1.25rem; padding-right: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="main-nav">
+    <a href="#" class="nav-logo"><img src="logo.png" alt="StayHome Massage"></a>
+    <ul class="nav-links">
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#areas">Areas</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20love%20to%20book%20a%20massage." class="nav-cta" target="_blank" rel="noopener">Book via WhatsApp</a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile-menu" id="mobile-menu">
+    <a href="#how-it-works">How It Works</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#areas">Areas</a>
+    <a href="#faq">FAQ</a>
+  </div>
+
+  <section id="hero">
+    <div class="hero-left">
+      <span class="eyebrow hero-eyebrow">Gold Coast · Mobile Massage Therapy</span>
+      <h1 class="hero-headline">We bring the <em>spa</em> to you.</h1>
+      <p class="hero-sub">Professional massage therapy delivered to your home, hotel or Airbnb — 7 days a week, same-day bookings welcome.</p>
+      <div class="hero-buttons">
+        <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20love%20to%20book%20a%20massage." class="btn-primary" target="_blank" rel="noopener">Book via WhatsApp →</a>
+        <a href="#services" class="btn-outline">See our services</a>
+      </div>
+      <div class="trust-strip">
+        ⭐ 5.0 rating <span class="dot"></span> 200+ sessions <span class="dot"></span> Same-day available
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-photo-frame">
+        <img src="photo1.webp" alt="Eduardo performing massage">
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works">
+    <div class="hiw-header fade-up">
+      <span class="eyebrow">The process</span>
+      <h2 class="section-title">Three steps to <em>total relaxation.</em></h2>
+    </div>
+    <div class="steps-grid">
+      <div class="step fade-up" style="transition-delay:0.1s">
+        <span class="step-number">01</span>
+        <h3 class="step-title">Book</h3>
+        <p class="step-desc">Message Eduardo on WhatsApp with your preferred time and service. Simple, quick, no forms.</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.2s">
+        <span class="step-number">02</span>
+        <h3 class="step-title">We come to you</h3>
+        <p class="step-desc">Eduardo arrives with everything needed — table, oils, towels, music. You don't need to prepare a thing.</p>
+      </div>
+      <div class="step fade-up" style="transition-delay:0.3s">
+        <span class="step-number">03</span>
+        <h3 class="step-title">Relax</h3>
+        <p class="step-desc">Enjoy your massage in the comfort of your own space. No travel, no waiting rooms, just pure relaxation.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="services-header fade-up">
+      <span class="eyebrow">What we offer</span>
+      <h2 class="section-title">Our <em>treatments.</em></h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up" style="transition-delay:0.1s">
+        <h3 class="service-name">Relaxation Massage</h3>
+        <p class="service-desc">A gentle full-body massage to melt away stress and tension. The perfect reset for body and mind.</p>
+        <div class="service-meta">
+          <span class="service-duration">1 hour</span>
+          <span class="service-price">$99</span>
+        </div>
+        <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20like%20to%20book%20a%20Relaxation%20Massage." class="btn-service" target="_blank" rel="noopener">Book this →</a>
+      </div>
+      <div class="service-card fade-up" style="transition-delay:0.2s">
+        <h3 class="service-name">Firm Massage</h3>
+        <p class="service-desc">Deeper pressure targeting muscle knots and chronic tension. Ideal for those who carry stress in their muscles.</p>
+        <div class="service-meta">
+          <span class="service-duration">1 hour</span>
+          <span class="service-price">$110</span>
+        </div>
+        <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20like%20to%20book%20a%20Firm%20Massage." class="btn-service" target="_blank" rel="noopener">Book this →</a>
+      </div>
+      <div class="service-card best-value fade-up" style="transition-delay:0.3s">
+        <div class="best-value-badge">Best Value</div>
+        <h3 class="service-name">Pack · 3 Relaxation Massages</h3>
+        <p class="service-desc">Three full-body relaxation sessions for the same person. Consistent, therapeutic, and genuinely restorative.</p>
+        <div class="service-meta">
+          <span class="service-duration">3 sessions</span>
+          <span class="service-price">$267 <small style="font-size:0.85rem;color:#6B8C6B;font-family:var(--sans);">save $30</small></span>
+        </div>
+        <p class="service-price-note">Valid for one person only</p>
+        <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27m%20interested%20in%20the%20Pack%20of%203%20Massages." class="btn-service" target="_blank" rel="noopener">Book this →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="gallery-header fade-up">
+      <span class="eyebrow">Real sessions · Real results</span>
+    </div>
+    <div class="gallery-grid">
+      <img src="photo2.webp" alt="Massage session" class="fade-up">
+      <img src="photo3.webp" alt="Mobile massage" class="fade-up" style="transition-delay:0.1s">
+      <img src="photo4.webp" alt="Relaxation massage" class="fade-up" style="transition-delay:0.2s">
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="testimonials-header fade-up">
+      <span class="eyebrow">What clients say</span>
+      <h2 class="section-title">Loved by Gold Coast <em>locals.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card fade-up" style="transition-delay:0.1s">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"Eduardo came to my apartment in Surfers Paradise and it was honestly the best massage I've ever had. So professional, so relaxing. Already booked my next one."</p>
+        <span class="testimonial-author">Sarah M. · Surfers Paradise</span>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.2s">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I got the pack of 3 and it was 100% worth it. Every session is consistent and genuinely therapeutic. Eduardo really knows his craft."</p>
+        <span class="testimonial-author">James R. · Broadbeach</span>
+      </div>
+      <div class="testimonial-card fade-up" style="transition-delay:0.3s">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">"I was a bit nervous booking a mobile massage but Eduardo made it feel completely professional. The firm massage was exactly what I needed after a tough week."</p>
+        <span class="testimonial-author">Lisa T. · Palm Beach</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="areas">
+    <div class="areas-header fade-up">
+      <span class="eyebrow">Service areas</span>
+      <h2 class="section-title">We cover the <em>entire Gold Coast.</em></h2>
+    </div>
+    <div class="areas-pills fade-up">
+      <span class="area-pill">Surfers Paradise</span>
+      <span class="area-pill">Broadbeach</span>
+      <span class="area-pill">Burleigh Heads</span>
+      <span class="area-pill">Palm Beach</span>
+      <span class="area-pill">Robina</span>
+      <span class="area-pill">Varsity Lakes</span>
+      <span class="area-pill">Southport</span>
+      <span class="area-pill">Main Beach</span>
+      <span class="area-pill">Coolangatta</span>
+      <span class="area-pill">Hope Island</span>
+      <span class="area-pill">Coomera</span>
+      <span class="area-pill">Helensvale</span>
+    </div>
+    <p class="areas-note fade-up">Not sure if we cover your area? <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20do%20you%20cover%20my%20area%3F" target="_blank">Just ask on WhatsApp.</a></p>
+  </section>
+
+  <section id="faq">
+    <div class="faq-header fade-up">
+      <span class="eyebrow">Common questions</span>
+      <h2 class="section-title">We've got <em>answers.</em></h2>
+    </div>
+    <div class="faq-list fade-up">
+      <div class="faq-item">
+        <button class="faq-question"><span>What areas do you cover?</span><span class="faq-icon"></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">The whole Gold Coast and surrounds. Not sure if we reach you? Just ask on WhatsApp and Eduardo will confirm.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>Do I need to prepare anything?</span><span class="faq-icon"></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Just a clear space for the massage table. Eduardo brings everything — table, oils, towels, music.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>How do I pay?</span><span class="faq-icon"></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Cash or bank transfer after the session. No upfront payment required.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>Can I book same day?</span><span class="faq-icon"></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes, subject to availability. Send Eduardo a message on WhatsApp and he'll confirm quickly.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question"><span>What's the difference between Relaxation and Firm?</span><span class="faq-icon"></span></button>
+        <div class="faq-answer"><div class="faq-answer-inner">Relaxation uses gentle strokes for stress relief. Firm uses deeper pressure for muscle knots. Not sure? Eduardo can advise you.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cta">
+    <h2 class="cta-title fade-up">Ready to unwind?</h2>
+    <p class="cta-sub fade-up">Book your massage in under 2 minutes.</p>
+    <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20love%20to%20book%20a%20massage." class="btn-whatsapp fade-up" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Book via WhatsApp
+    </a>
+    <p class="cta-note fade-up">No upfront payment <span class="dot">·</span> Pay after your session <span class="dot">·</span> Available 7 days</p>
+  </section>
+
+  <footer>
+    <a href="#" class="footer-logo"><img src="logo.png" alt="StayHome Massage"></a>
+    <nav class="footer-nav">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#services">Services</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#areas">Areas</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="footer-copy">© 2026 StayHome Massage · Gold Coast, QLD</span>
+  </footer>
+
+  <a href="https://wa.me/34649158126?text=Hi%20Eduardo%2C%20I%27d%20love%20to%20book%20a%20massage." class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script>
+    // NAV SCROLL
+    var nav = document.getElementById('main-nav');
+    window.addEventListener('scroll', function() {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }, {passive: true});
+
+    // HAMBURGER
+    var hamburger = document.getElementById('hamburger');
+    var mobileMenu = document.getElementById('mobile-menu');
+    hamburger.addEventListener('click', function() {
+      var open = mobileMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+    });
+    mobileMenu.querySelectorAll('a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+      });
+    });
+    window.addEventListener('resize', function() {
+      if (window.innerWidth > 768) {
+        mobileMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+      }
+    });
+
+    // FADE UP
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.fade-up').forEach(function(el) { observer.observe(el); });
+
+    // FAQ
+    document.querySelectorAll('.faq-question').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var item = btn.closest('.faq-item');
+        var answer = item.querySelector('.faq-answer');
+        var isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(function(o) {
+          o.classList.remove('open');
+          o.querySelector('.faq-answer').style.maxHeight = '0';
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
